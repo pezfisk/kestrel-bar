@@ -1,0 +1,149 @@
+import { HorizontalBox } from "std-widgets.slint";
+
+// --- 1. Reusable Component ---
+component BarModule inherits Rectangle {
+    in property <string> text;
+    in property <color> bg-color: #313244;
+    in property <color> text-color: #cdd6f4;
+    in property <bool> active: false;
+
+    border-radius: 12px;
+    background: active ? #cba6f7 : bg-color;
+    
+    // Size logic
+    width: layout.preferred-width;
+    height: 100%; 
+
+    layout := HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        alignment: center;
+
+        Text {
+            text: root.text;
+            color: root.active ? #11111b : root.text-color;
+            font-size: 14px;
+            font-weight: 700;
+            vertical-alignment: center;
+        }
+    }
+}
+
+export component BarWindow inherits Window {
+    height: 45px;    // Max 50px
+    title: "Waybar";
+    no-frame: true;
+    background: transparent;
+    always-on-top: true;
+
+    in-out property <string> time-text: "00:00:00";
+
+    Rectangle {
+        width: parent.width - 4px;
+        height: parent.height - 4px;
+        // y: (parent.height - self.height) + 2px;
+        // padding: 2px;
+        
+        HorizontalLayout {
+            spacing: 0px; // We handle spacing inside the groups
+
+            HorizontalLayout {
+                spacing: 8px;
+            
+                Rectangle {
+                    background: #1e1e2e;
+                    border-radius: 20px;
+                    width: ws-layout.preferred-width;
+                    clip: true; // Keeps corners rounded
+                
+                    ws-layout := HorizontalLayout {
+                        padding-left: 8px;
+                        padding-right: 8px;
+                        spacing: 4px;
+                    
+                        for i in 5 : Rectangle {
+                            width: 24px;
+                            height: 24px;
+                            border-radius: 12px;
+                            background: i == 0 ? #89b4fa : #313244;
+                            y: (parent.height - self.height) / 2;
+                        
+                            Text {
+                                text: i + 1;
+                                color: i == 0 ? #1e1e2e : #a6adc8;
+                                font-size: 12px;
+                                font-weight: 800;
+                            }
+                        }
+                    }
+                }
+
+                BarModule {
+                    text: "  Mozilla Firefox";
+                    bg-color: #1e1e2e;
+                }
+            }
+
+            Rectangle { horizontal-stretch: 1; }
+
+            Rectangle {
+                background: #1e1e2e;
+                border-radius: 20px;
+                width: status-layout.preferred-width + 10px;
+
+                VerticalLayout {
+                    alignment: center;
+            
+                    status-layout := HorizontalLayout {
+                        alignment: center;
+                        padding: 4px;
+                        spacing: 6px;
+
+                        BarModule {
+                            text: "VOL 60%";
+                            bg-color: #a6e3a1; // Green
+                            text-color: #1e1e2e;
+                            height: 24px;
+                            y: (parent.height - self.height) / 2;
+                        }
+                
+                        BarModule {
+                            text: "BAT 98%";
+                            bg-color: #fab387; // Orange
+                            text-color: #1e1e2e;
+                            height: 24px;
+                            y: (parent.height - self.height) / 2;
+                        }
+                
+                        Rectangle {
+                            width: 30px;
+                            Text { text: ""; color: #cdd6f4; }
+                        }
+                    }
+
+                }
+            }
+        }
+
+        Rectangle {
+            padding: 4px;
+            x: (parent.width - self.width) / 2;
+            background: #1e1e2e;
+            border-radius: 20px;
+            width: clock-layout.preferred-width;
+        
+            clock-layout := HorizontalLayout {
+                padding-left: 20px;
+                padding-right: 20px;
+            
+                Text {
+                    text: root.time-text;
+                    color: #cdd6f4;
+                    font-size: 15px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,19 @@
+[package]
+name = "kestrel"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = "0.4.43"
+display-info = "0.5.7"
+slint = { version = "1.15.0", default-features = false, features = ["backend-qt", "renderer-software"] }
+spell-framework = { git = "https://github.com/vimyoung/spell" }
+
+[build-dependencies]
+slint-build = "1.15.0"
+
+[patch.crates-io]
+slint = { git = "https://github.com/slint-ui/slint" }
+slint-build = { git = "https://github.com/slint-ui/slint" }
+i-slint-core = { git = "https://github.com/slint-ui/slint" }
+i-slint-renderer-skia = { git = "https://github.com/slint-ui/slint" }
