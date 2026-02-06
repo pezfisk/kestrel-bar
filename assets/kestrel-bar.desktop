@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=kestrel-bar
+Exec=kestrel-bar
+Icon=kestrel-bar
+Categories=Utility;
+Terminal=false
+
